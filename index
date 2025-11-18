@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Pendidikan Pancasila - Kelas 6</title>
+    <!-- Memuat Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Style kustom untuk radio button */
+        .opsi-kuis {
+            display: block;
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 12px;
+            cursor: pointer;
+            font-size: 16px;
+            user-select: none;
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            padding: 12px 12px 12px 35px;
+        }
+        .opsi-kuis:hover {
+            background-color: #f0f4f8;
+        }
+        .opsi-kuis input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .checkmark {
+            position: absolute;
+            top: 50%;
+            left: 10px;
+            transform: translateY(-50%);
+            height: 20px;
+            width: 20px;
+            background-color: #eee;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+        }
+        .opsi-kuis input:checked ~ .checkmark {
+            background-color: #3b82f6; /* bg-blue-500 */
+            border-color: #3b82f6;
+        }
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+        .opsi-kuis input:checked ~ .checkmark:after {
+            display: block;
+        }
+        .opsi-kuis .checkmark:after {
+            top: 6px;
+            left: 6px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+        }
+        .opsi-kuis.selected {
+             border-color: #3b82f6;
+             background-color: #dbeafe; /* bg-blue-100 */
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="bg-white p-6 sm:p-8 rounded-xl shadow-xl max-w-2xl w-full" id="quiz-container">
+        
+        <div id="start-screen">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-4">Kuis Pendidikan Pancasila</h1>
+            <p class="text-center text-gray-600 mb-2">Topik: Mengamalkan Pancasila untuk Kebahagiaan Bersama</p>
+            <p class="text-center text-sm text-gray-500 mb-6">SDN 2 Bunta - Kelas 6</p>
+            <p class="text-center text-lg mb-8">Anda akan mengerjakan 30 soal. Baca teks literasi pada setiap soal dengan teliti. Selamat mengerjakan!</p>
+            <button id="start-button" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-blue-700 transition duration-300">
+                Mulai Kuis
+            </button>
+        </div>
+
+        <div id="quiz-screen" class="hidden">
+            <div class="mb-6">
+                <p class="text-sm font-medium text-blue-600 mb-2" id="question-counter">Soal 1 dari 30</p>
+                <!-- Area Teks Literasi dan Soal (Digabung) -->
+                <div class="text-xl text-gray-800" id="question-area">
+                    <!-- Konten gabungan akan diisi oleh JavaScript -->
+                </div>
+            </div>
+    
+            <div id="options-container" class="space-y-3">
+                <!-- Opsi akan di-generate oleh JavaScript -->
+            </div>
+    
+            <button id="submit-button" class="w-full bg-blue-600 text-white font-bold py-3 px-6 rounded-lg mt-8 text-lg hover:bg-blue-700 transition duration-300">
+                Soal Berikutnya
+            </button>
+        </div>
+
+        <div id="score-screen" class="hidden text-center">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">Kuis Selesai!</h2>
+            <img src="https://placehold.co/150x150/3B82F6/FFFFFF?text=Skor&font=inter" alt="Ikon Skor" class="mx-auto mb-6 rounded-full">
+            <p class="text-2xl text-gray-700 mb-2">Skor Anda:</p>
+            <p class="text-6xl font-extrabold text-blue-600 mb-8" id="score-text">0 / 30</p>
+            <p class="text-lg text-gray-600 mb-6" id="score-feedback">Bagus sekali! Anda telah memahami materi dengan baik.</p>
+            <button id="restart-button" class="w-full bg-gray-700 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-800 transition duration-300">
+                Ulangi Kuis
+            </button>
+        </div>
+
+    </div>
+
+    <script>
+        const quizData = [
+            // Sila 1: Ketuhanan Yang Maha Esa
+            {
+                literasi: "Di kelas 6 SDN 2 Bunta, terdapat siswa yang beragama Islam, Kristen, Hindu, dan Buddha. Saat jam istirahat, Rina (Muslim) pergi ke mushola, Maria (Kristen) berdoa sebelum makan, dan Wayan (Hindu) tetap tenang menghormati temannya.",
+                question: "Sikap yang ditunjukkan oleh siswa-siswa tersebut mencerminkan pengamalan Pancasila, terutama sila...",
+                options: ["Pertama", "Kedua", "Ketiga", "Keempat"],
+                answer: "Pertama"
+            },
+            {
+                literasi: "Pak RT mengumumkan akan ada kerja bakti pada hari Minggu. Namun, beberapa warga yang beragama Kristen menyampaikan bahwa hari itu mereka harus beribadah ke gereja. Akhirnya, kerja bakti diundur menjadi sore hari.",
+                question: "Keputusan untuk mengundur kerja bakti adalah wujud sikap...",
+                options: ["Toleransi beragama", "Mementingkan diri sendiri", "Tidak adil", "Hanya menghargai satu agama"],
+                answer: "Toleransi beragama"
+            },
+            {
+                literasi: "Budi tidak pernah memaksakan agamanya kepada Doni yang memiliki keyakinan berbeda. Budi percaya bahwa setiap orang berhak memilih keyakinannya.",
+                question: "Sikap Budi sesuai dengan nilai Pancasila untuk...",
+                options: ["Menghormati kebebasan beribadah", "Mencari teman baru", "Memaksakan kehendak", "Menjaga kebersihan"],
+                answer: "Menghormati kebebasan beribadah"
+            },
+            {
+                literasi: "Setiap hari raya keagamaan di Indonesia, seperti Idul Fitri, Natal, Nyepi, dan Waisak, masyarakat saling mengucapkan selamat dan menjaga keamanan bersama.",
+                question: "Kebiasaan ini bertujuan untuk menjaga...",
+                options: ["Kerukunan antarumat beragama", "Kekayaan pribadi", "Kekuasaan daerah", "Persaingan antar agama"],
+                answer: "Kerukunan antarumat beragama"
+            },
+            {
+                literasi: "Ani selalu berdoa sebelum dan sesudah belajar sebagai wujud syukurnya kepada Tuhan Yang Maha Esa.",
+                question: "Tindakan Ani adalah pengamalan Sila Pertama, yang mengajarkan kita untuk...",
+                options: ["Bekerja keras", "Bermain dengan teman", "Bertakwa kepada Tuhan", "Menjaga persatuan"],
+                answer: "Bertakwa kepada Tuhan"
+            },
+            {
+                literasi: "Meskipun berbeda agama, Dito dan Eka tetap bekerja sama dengan baik dalam kelompok belajar mereka untuk kebahagiaan bersama.",
+                question: "Sikap Dito dan Eka menunjukkan bahwa perbedaan keyakinan bukanlah halangan untuk...",
+                options: ["Bersatu dan bekerja sama", "Saling bermusuhan", "Saling mengejek", "Menjadi yang terbaik"],
+                answer: "Bersatu dan bekerja sama"
+            },
+            // Sila 2: Kemanusiaan yang Adil dan Beradab
+            {
+                literasi: "Terjadi bencana tanah longsor di desa tetangga. Siswa kelas 6 SDN 2 Bunta berinisiatif mengumpulkan sumbangan berupa pakaian layak pakai, makanan, dan uang.",
+                question: "Kegiatan yang dilakukan siswa kelas 6 adalah bentuk kepedulian sosial yang sesuai dengan Sila...",
+                options: ["Pertama", "Kedua", "Ketiga", "Kelima"],
+                answer: "Kedua"
+            },
+            {
+                literasi: "Saat di kantin, Budi melihat seorang adik kelas terjatuh dan makanannya tumpah. Budi segera membantunya berdiri dan membersihkan tumpahan makanan.",
+                question: "Tindakan Budi mencerminkan sikap...",
+                options: ["Tenggang rasa dan kemanusiaan", "Ingin dipuji", "Tidak peduli", "Mencari masalah"],
+                answer: "Tenggang rasa dan kemanusiaan"
+            },
+            {
+                literasi: "Bu Guru selalu memperlakukan semua siswa dengan sama, tidak membedakan si kaya atau si miskin, si pintar atau yang kurang pintar. Semua mendapat perhatian yang sama.",
+                question: "Sikap Bu Guru adalah cerminan dari 'Kemanusiaan yang Adil dan ...'",
+                options: ["Sejahtera", "Makmur", "Beradab", "Bersatu"],
+                answer: "Beradab"
+            },
+            {
+                literasi: "Setiap manusia memiliki hak yang sama untuk hidup, mendapatkan pendidikan, dan berpendapat. Kita tidak boleh merendahkan orang lain.",
+                question: "Menghargai hak asasi manusia (HAM) adalah pengamalan Sila...",
+                options: ["Kedua", "Keempat", "Kelima", "Pertama"],
+                answer: "Kedua"
+            },
+            {
+                literasi: "Rani melihat temannya, Sinta, diejek oleh anak sekolah lain karena warna kulitnya. Rani segera membela Sinta dan melaporkannya kepada guru piket.",
+                question: "Sikap berani Rani dalam membela Sinta adalah wujud dari...",
+                options: ["Menjunjung tinggi harkat dan martabat manusia", "Mencari popularitas", "Sikap tidak sopan", "Sikap acuh tak acuh"],
+                answer: "Menjunjung tinggi harkat dan martabat manusia"
+            },
+            {
+                literasi: "Menjenguk teman yang sakit atau membantu tetangga yang sedang kesusahan adalah kebiasaan baik untuk kebahagiaan bersama.",
+                question: "Kebiasaan tersebut menunjukkan bahwa kita adalah makhluk sosial yang saling...",
+                options: ["Membutuhkan", "Memusuhi", "Mengabaikan", "Memanfaatkan"],
+                answer: "Membutuhkan"
+            },
+            // Sila 3: Persatuan Indonesia
+            {
+                literasi: "Tim sepak bola kelas 6 terdiri dari siswa yang berasal dari berbagai suku, seperti Jawa, Bugis, dan Minang. Mereka bermain kompak dan berhasil memenangkan pertandingan antarkelas.",
+                question: "Kekompakan tim tersebut adalah cerminan dari Sila Ketiga, yang mengutamakan...",
+                options: ["Persatuan dan kesatuan", "Kekuatan fisik", "Perbedaan suku", "Kepentingan pribadi"],
+                answer: "Persatuan dan kesatuan"
+            },
+            {
+                literasi: "Semboyan 'Bhinneka Tunggal Ika' berarti 'Berbeda-beda tetapi tetap satu jua'. Semboyan ini menjadi pengikat bangsa Indonesia yang beragam.",
+                question: "Semboyan ini sangat erat kaitannya dengan pengamalan Sila...",
+                options: ["Kedua", "Ketiga", "Keempat", "Kelima"],
+                answer: "Ketiga"
+            },
+            {
+                literasi: "Rudi lebih bangga menggunakan produk buatan luar negeri dan sering meremehkan produk buatan dalam negeri, seperti sepatu dan tas.",
+                question: "Sikap Rudi bertentangan dengan semangat Sila Ketiga, yaitu...",
+                options: ["Cinta tanah air", "Gotong royong", "Musyawarah", "Keadilan sosial"],
+                answer: "Cinta tanah air"
+            },
+            {
+                literasi: "Warga Desa Sukamaju, yang terdiri dari berbagai profesi dan latar belakang, rutin mengadakan gotong royong membersihkan selokan setiap bulan.",
+                question: "Gotong royong adalah salah satu budaya Indonesia yang dapat memperkuat...",
+                options: ["Persatuan", "Perpecahan", "Kekayaan", "Persaingan"],
+                answer: "Persatuan"
+            },
+            {
+                literasi: "Dalam diskusi kelompok, terjadi perbedaan pendapat. Namun, mereka tetap rukun dan mencari jalan tengah demi kebaikan bersama.",
+                question: "Sikap ini penting untuk menjaga...",
+                options: ["Persatuan kelompok", "Ego masing-masing", "Permusuhan", "Hadiah dari guru"],
+                answer: "Persatuan kelompok"
+            },
+            {
+                literasi: "Sebagai siswa, upacara bendera setiap hari Senin adalah salah satu cara untuk menumbuhkan rasa cinta tanah air dan menghargai jasa pahlawan.",
+                question: "Mengikuti upacara bendera dengan khidmat adalah wujud pengamalan Sila...",
+                options: ["Ketiga", "Pertama", "Kedua", "Kelima"],
+                answer: "Ketiga"
+            },
+            // Sila 4: Kerakyatan yang Dipimpin oleh Hikmat Kebijaksanaan dalam Permusyawaratan/Perwakilan
+            {
+                literasi: "Kelas 6 akan mengadakan karya wisata. Pak Guru tidak langsung memutuskan tujuannya, tetapi mengajak seluruh siswa berdiskusi untuk menentukan tujuan wisata bersama.",
+                question: "Cara yang ditempuh Pak Guru disebut...",
+                options: ["Musyawarah", "Pemungutan suara", "Perdebatan", "Perintah langsung"],
+                answer: "Musyawarah"
+            },
+            {
+                literasi: "Dalam pemilihan ketua kelas, A terpilih dengan 20 suara, dan B mendapat 10 suara. Siswa yang memilih B tetap menerima hasil keputusan dengan lapang dada.",
+                question: "Sikap menerima hasil keputusan bersama adalah ciri dari...",
+                options: ["Demokrasi", "Otoriter", "Anarki", "Monarki"],
+                answer: "Demokrasi"
+            },
+            {
+                literasi: "Saat rapat RT, terjadi perbedaan pendapat yang tajam. Namun, semua warga tetap tenang dan mendengarkan pendapat orang lain sebelum mengambil keputusan.",
+                question: "Sikap yang ditunjukkan warga adalah mengutamakan...",
+                options: ["Musyawarah untuk mufakat", "Kekerasan", "Pendapat pribadi", "Suara terbanyak tanpa diskusi"],
+                answer: "Musyawarah untuk mufakat"
+            },
+            {
+                literasi: "Putri tidak setuju dengan hasil musyawarah kelompok. Ia lalu marah dan tidak mau mengerjakan tugas bagiannya.",
+                question: "Sikap Putri tidak mencerminkan nilai Sila Keempat karena ia...",
+                options: ["Tidak bertanggung jawab atas keputusan bersama", "Terlalu rajin", "Mendengarkan semua pendapat", "Menghargai teman"],
+                answer: "Tidak bertanggung jawab atas keputusan bersama"
+            },
+            {
+                literasi: "Kepala desa dipilih langsung oleh rakyat melalui pemilihan umum desa (Pilkades). Ini adalah hak setiap warga desa yang sudah memenuhi syarat.",
+                question: "Keterlibatan warga dalam memilih pemimpin adalah cerminan dari...",
+                options: ["Kedaulatan rakyat (Sila 4)", "Keadilan sosial (Sila 5)", "Persatuan (Sila 3)", "Kemanusiaan (Sila 2)"],
+                answer: "Kedaulatan rakyat (Sila 4)"
+            },
+            {
+                literasi: "Setiap anggota DPR (Dewan Perwakilan Rakyat) mewakili suara rakyat dari daerah pemilihannya untuk membuat undang-undang.",
+                question: "Sistem ini sesuai dengan nilai Sila Keempat, terutama pada bagian...",
+                options: ["Perwakilan", "Kerakyatan", "Hikmat", "Kebijaksanaan"],
+                answer: "Perwakilan"
+            },
+            // Sila 5: Keadilan Sosial bagi Seluruh Rakyat Indonesia
+            {
+                literasi: "Pemerintah memberikan Bantuan Operasional Sekolah (BOS) agar semua anak Indonesia, baik kaya maupun miskin, dapat bersekolah.",
+                question: "Program BOS adalah usaha pemerintah untuk mewujudkan...",
+                options: ["Keadilan sosial dalam pendidikan", "Persatuan bangsa", "Musyawarah mufakat", "Ketuhanan Yang Maha Esa"],
+                answer: "Keadilan sosial dalam pendidikan"
+            },
+            {
+                literasi: "Setiap siswa berhak mendapat pengajaran yang baik dari guru dan berhak menggunakan fasilitas sekolah seperti perpustakaan.",
+                question: "Mendapatkan hak yang sama di sekolah adalah wujud dari...",
+                options: ["Keadilan", "Kemewahan", "Kewajiban", "Persaingan"],
+                answer: "Keadilan"
+            },
+            {
+                literasi: "Anto suka memamerkan mainan barunya yang mahal di depan teman-temannya yang hidup sederhana. Ia juga boros dalam menggunakan uang jajan.",
+                question: "Sikap Anto bertentangan dengan Sila Kelima karena menunjukkan...",
+                options: ["Gaya hidup mewah dan boros", "Sikap rajin menabung", "Sikap peduli", "Kerja keras"],
+                answer: "Gaya hidup mewah dan boros"
+            },
+            {
+                literasi: "Warga bersama-sama menjaga kebersihan dan fasilitas umum, seperti taman bermain dan jembatan, agar dapat terus digunakan untuk kebahagiaan bersama.",
+                question: "Menjaga fasilitas umum adalah bentuk pelaksanaan...",
+                options: ["Kewajiban untuk kepentingan bersama", "Hak pribadi", "Sikap pamer", "Pemborosan"],
+                answer: "Kewajiban untuk kepentingan bersama"
+            },
+            {
+                literasi: "Siska rajin menabung sebagian uang sakunya. Ia bercita-cita membeli buku pelajaran sendiri tanpa membebani orang tuanya.",
+                question: "Sikap Siska yang hemat dan ingin mandiri sesuai dengan semangat Sila...",
+                options: ["Kelima", "Ketiga", "Pertama", "Kedua"],
+                answer: "Kelima"
+            },
+            {
+                literasi: "Di Indonesia, hak (mendapat perlindungan, pendidikan) dan kewajiban (membayar pajak, menaati hukum) harus dilaksanakan secara seimbang oleh setiap warga negara.",
+                question: "Keseimbangan antara hak dan kewajiban adalah kunci untuk mencapai...",
+                options: ["Keadilan sosial", "Kekayaan pribadi", "Kekuasaan mutlak", "Perpecahan"],
+                answer: "Keadilan sosial"
+            }
+        ];
+
+        const startScreen = document.getElementById('start-screen');
+        const quizScreen = document.getElementById('quiz-screen');
+        const scoreScreen = document.getElementById('score-screen');
+        
+        const startButton = document.getElementById('start-button');
+        const submitButton = document.getElementById('submit-button');
+        const restartButton = document.getElementById('restart-button');
+        
+        const questionCounter = document.getElementById('question-counter');
+        const questionArea = document.getElementById('question-area'); // Mengganti literasiText dan questionText
+        const optionsContainer = document.getElementById('options-container');
+        const scoreText = document.getElementById('score-text');
+        const scoreFeedback = document.getElementById('score-feedback');
+
+        let currentQuiz = 0;
+        let score = 0;
+
+        // Acak urutan soal
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function loadQuiz() {
+            deselectAnswers();
+            const currentQuizData = quizData[currentQuiz];
+
+            questionCounter.innerText = `Soal ${currentQuiz + 1} dari ${quizData.length}`;
+            
+            // Menggabungkan literasi dan soal, dengan soal dibuat bold
+            questionArea.innerHTML = `
+                <p class="text-base text-gray-600 italic mb-3">${currentQuizData.literasi}</p>
+                <p class="font-semibold">${currentQuizData.question}</p>
+            `;
+
+            optionsContainer.innerHTML = ''; // Kosongkan opsi sebelumnya
+
+            currentQuizData.options.forEach((option, index) => {
+                const optionId = 'option' + index;
+                const optionElement = document.createElement('label');
+                optionElement.classList.add('opsi-kuis');
+                optionElement.htmlFor = optionId;
+                
+                optionElement.innerHTML = `
+                    <input type="radio" id="${optionId}" name="answer" value="${option}">
+                    <span class="checkmark"></span>
+                    ${option}
+                `;
+                optionsContainer.appendChild(optionElement);
+
+                // Tambahkan event listener untuk men-style opsi yang dipilih
+                optionElement.addEventListener('click', () => {
+                    document.querySelectorAll('.opsi-kuis').forEach(label => {
+                        label.classList.remove('selected');
+                    });
+                    optionElement.classList.add('selected');
+                });
+            });
+
+            if (currentQuiz === quizData.length - 1) {
+                submitButton.innerText = 'Lihat Skor';
+            } else {
+                submitButton.innerText = 'Soal Berikutnya';
+            }
+        }
+
+        function deselectAnswers() {
+            const answerEls = document.querySelectorAll('input[name="answer"]');
+            answerEls.forEach(answerEl => answerEl.checked = false);
+            document.querySelectorAll('.opsi-kuis').forEach(label => {
+                label.classList.remove('selected');
+            });
+        }
+
+        function getSelected() {
+            let answer = undefined;
+            const answerEls = document.querySelectorAll('input[name="answer"]');
+            answerEls.forEach(answerEl => {
+                if (answerEl.checked) {
+                    answer = answerEl.value;
+                }
+            });
+            return answer;
+        }
+
+        function showScore() {
+            quizScreen.classList.add('hidden');
+            scoreScreen.classList.remove('hidden');
+            
+            const percentage = Math.round((score / quizData.length) * 100);
+            scoreText.innerText = `${score} / ${quizData.length}`;
+
+            if (percentage >= 80) {
+                scoreFeedback.innerText = "Luar biasa! Pemahamanmu sangat baik. Pertahankan!";
+            } else if (percentage >= 60) {
+                scoreFeedback.innerText = "Bagus! Kamu sudah paham, tapi ayo pelajari lagi agar lebih mantap.";
+            } else {
+                scoreFeedback.innerText = "Jangan menyerah! Coba pelajari lagi materinya dan ulangi kuis ini ya.";
+            }
+        }
+
+        startButton.addEventListener('click', () => {
+            startScreen.classList.add('hidden');
+            quizScreen.classList.remove('hidden');
+            shuffleArray(quizData); // Acak soal saat kuis dimulai
+            currentQuiz = 0;
+            score = 0;
+            loadQuiz();
+        });
+
+        submitButton.addEventListener('click', () => {
+            const answer = getSelected();
+            
+            if (answer) {
+                if (answer === quizData[currentQuiz].answer) {
+                    score++;
+                }
+                
+                currentQuiz++;
+                
+                if (currentQuiz < quizData.length) {
+                    loadQuiz();
+                } else {
+                    showScore();
+                }
+            } else {
+                // Tampilkan pesan jika belum memilih jawaban
+                alert('Silakan pilih salah satu jawaban terlebih dahulu.');
+            }
+        });
+
+        restartButton.addEventListener('click', () => {
+            scoreScreen.classList.add('hidden');
+            startScreen.classList.remove('hidden');
+        });
+
+    </script>
+</body>
+</html>
